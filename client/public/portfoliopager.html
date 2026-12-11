@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yousuf Mukhtar AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a deep-green hero band (the brand's colour), then one reading column of evidence
+   sections; the role map is a two-pane switcher, case studies are drill-down rows. */
+:root{
+  --bg:#F4F7F4; --surface:#FFFFFF; --ink:#0E1F18; --ink-2:#4A5C53; --ink-3:#6E7F76;
+  --line:#D9E3DD; --accent:#16825A; --accent-ink:#0E5F41; --accent-soft:#E2F1EA;
+  --band:#0D2A1F; --band-ink:#ECF5F0; --band-ink-2:#A9C8B9; --band-accent:#5FD3A2; --band-line:#244A3A;
+  --s-base:#B4632A; --s-cache:#16825A; --grid:#E4EBE7;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1611; --surface:#11211A; --ink:#E6EFEA; --ink-2:#A6B8AE; --ink-3:#7F9388;
+  --line:#21382D; --accent:#4CC593; --accent-ink:#7CDBB2; --accent-soft:#16332A;
+  --band:#081C14; --band-ink:#ECF5F0; --band-ink-2:#9DBCAE; --band-accent:#5FD3A2; --band-line:#1F4535;
+  --s-base:#CC7A30; --s-cache:#34AD7C; --grid:#1C3128; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1611; --surface:#11211A; --ink:#E6EFEA; --ink-2:#A6B8AE; --ink-3:#7F9388;
+  --line:#21382D; --accent:#4CC593; --accent-ink:#7CDBB2; --accent-soft:#16332A;
+  --band:#081C14; --band-ink:#ECF5F0; --band-ink-2:#9DBCAE; --band-accent:#5FD3A2; --band-line:#1F4535;
+  --s-base:#CC7A30; --s-cache:#34AD7C; --grid:#1C3128; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--ink-2)}
+section{padding-block:64px 8px}
+.sec-head{display:grid;gap:10px;max-width:720px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.01em}
+.sec-head p{color:var(--ink-2);max-width:62ch}
+
+/* hero */
+.hero{background:var(--band);color:var(--band-ink);padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{padding-block:56px 44px;display:grid;gap:28px}
+.hero-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--band-accent);border:1px solid var(--band-line);border-radius:999px;padding:6px 12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--band-accent)}
+.hero-name{font-family:var(--f-mono);font-size:13px;color:var(--band-ink-2);letter-spacing:.06em}
+.hero h1{font-size:clamp(38px,6.6vw,76px);font-weight:800;letter-spacing:-.025em;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--band-accent)}
+.hero-sub{font-size:18px;color:var(--band-ink-2);max-width:60ch}
+.hero-sub strong{color:var(--band-ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;padding:11px 18px;border-radius:8px;border:1px solid var(--band-line);color:var(--band-ink);background:transparent}
+.btn.primary{background:var(--band-accent);color:#062018;border-color:var(--band-accent)}
+.btn:hover{border-color:var(--band-accent)}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--band-line);padding-top:22px;gap:20px}
+.proof div{display:grid;gap:4px;min-width:0}
+.proof b{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--band-ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.proof span{font-size:13.5px;color:var(--band-ink-2);line-height:1.45}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.nav a{color:var(--band-ink-2);text-decoration:none}
+.nav a:hover{color:var(--band-accent)}
+
+
+/* hero picture: the method as a live pipeline */
+.hero-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero-copy{display:grid;gap:24px;align-content:start}
+.flow{position:relative;display:grid;gap:12px;padding-left:30px}
+.flow-cap{font-family:var(--f-mono);font-size:12px;color:var(--band-ink-2);letter-spacing:.04em;margin-left:-30px}
+.flow-track{position:absolute;left:9px;top:46px;bottom:28px;width:2px;background:var(--band-line);border-radius:2px}
+.pulse{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:var(--band-accent);box-shadow:0 0 0 6px rgba(95,211,162,.18),0 0 18px rgba(95,211,162,.6);animation:travel 6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes travel{0%{top:0}100%{top:calc(100% - 10px)}}
+.fstep{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 16px;border:1px solid var(--band-line);border-radius:12px;background:rgba(255,255,255,.03);animation:lit 6s infinite;animation-delay:calc(var(--i) * 1.45s + .3s)}
+.fstep b{font-size:15.5px;color:var(--band-ink);font-weight:600;display:block}
+.fstep small{font-size:13px;color:var(--band-ink-2);display:block;line-height:1.4}
+.ftag{font-family:var(--f-mono);font-size:12px;color:var(--band-accent);white-space:nowrap;text-align:right}
+.fnode{position:absolute;left:-26px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--band);border:2px solid var(--band-line);animation:nodelit 6s infinite;animation-delay:calc(var(--i) * 1.45s + .3s)}
+@keyframes lit{0%,20%{border-color:var(--band-accent);background:rgba(95,211,162,.10)}32%,100%{border-color:var(--band-line);background:rgba(255,255,255,.03)}}
+@keyframes nodelit{0%,20%{border-color:var(--band-accent);background:var(--band-accent)}32%,100%{border-color:var(--band-line);background:var(--band)}}
+
+/* tool marquee */
+.marquee{border-top:1px solid var(--band-line);padding-block:18px 22px;display:grid;gap:12px;overflow:hidden}
+.mq-head{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12px;color:var(--band-ink-2);letter-spacing:.04em}
+.hero .wrap.mq-head{padding-block:0;display:flex;gap:12px;width:100%}
+.mq-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq 42s linear infinite}
+.mq-row.rev .mq-track{animation-direction:reverse;animation-duration:50s}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 6px))}}
+.tool{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border:1px solid var(--band-line);border-radius:999px;color:var(--band-ink);font-weight:500;font-size:14.5px;white-space:nowrap;background:rgba(255,255,255,.03)}
+.mono{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:var(--t,#fff);background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+@media (max-width:860px){.hero-main{grid-template-columns:1fr}.flow{max-width:520px}}
+@media (prefers-reduced-motion:reduce){.pulse,.fstep,.fnode{animation:none}.mq-track{animation:none;flex-wrap:wrap;width:auto}.mq-track [aria-hidden="true"]{display:none}.mq-row{-webkit-mask-image:none;mask-image:none}}
+
+/* role map */
+.role-job{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:18px;font-size:14px;color:var(--ink-2)}
+.role-job b{color:var(--ink);font-family:var(--f-display);font-size:18px}
+.rolemap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.role-list{display:flex;flex-direction:column;border-right:1px solid var(--line);padding:8px}
+.role-btn{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:11px 12px;border-radius:8px;font-size:14.5px;color:var(--ink-2);line-height:1.35}
+.role-btn .n{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.role-btn:hover{background:var(--accent-soft);color:var(--ink)}
+.role-btn[aria-selected="true"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.role-btn[aria-selected="true"] .n{color:var(--accent)}
+.role-btn:focus-visible{outline:2px solid var(--accent)}
+.role-panel{padding:26px 28px;display:grid;gap:18px;align-content:start;min-width:0}
+.role-panel .ask{font-size:14px;color:var(--ink-3);font-style:italic;max-width:64ch}
+.role-panel h3{font-size:24px;font-weight:700}
+.evidence{display:grid;gap:12px}
+.ev{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.ev-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.ev b{font-size:15.5px}
+.ev .where{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.ev p{font-size:14.5px;color:var(--ink-2)}
+.ev a{font-size:13.5px;font-weight:600;text-decoration:none;justify-self:start}
+.ev a:hover{text-decoration:underline}
+.quals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.qual{padding:14px 16px;border-radius:10px;background:var(--accent-soft);font-size:14.5px;color:var(--ink-2)}
+.qual b{display:block;color:var(--ink);font-size:13px;font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+
+.fit{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fit-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.fit-row:last-child{border-bottom:0}
+.fit-row .k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.fit-row p{font-size:15px;color:var(--ink-2)}
+.fit-row.bring{background:var(--accent-soft)}
+.fit-row.bring .k{color:var(--accent)}
+.fit-row.bring p{color:var(--ink);font-weight:500}
+.src{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.proof-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px;color:var(--ink-2)}
+.proof-list a{text-decoration:none;font-weight:600}
+.proof-list a:hover{text-decoration:underline}
+.covers{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+@media (max-width:560px){.fit-row{grid-template-columns:1fr;gap:4px}}
+/* case studies */
+.cases{display:grid;gap:10px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.case[open]{border-color:var(--accent)}
+.case summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:18px 22px}
+.case summary::-webkit-details-marker{display:none}
+.case .tag{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.case h3{font-size:clamp(19px,2.4vw,23px);font-weight:700;margin-top:4px}
+.case .hook{color:var(--ink-2);font-size:15px;margin-top:4px;max-width:70ch}
+.metric{text-align:right;display:grid;gap:2px}
+.metric b{font-family:var(--f-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric span{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.toggle{font-size:13px;color:var(--accent-ink);font-weight:600;grid-column:1/-1}
+.case[open] .toggle .o{display:none}
+.case:not([open]) .toggle .c{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.step{padding:18px 20px;display:grid;gap:6px;align-content:start;border-right:1px solid var(--line);min-width:0}
+.step:last-child{border-right:0}
+.step .k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.step p{font-size:14.5px;color:var(--ink-2)}
+.step.result{background:var(--accent-soft)}
+.step.result .k{color:var(--accent)}
+.step.result p{color:var(--ink)}
+.status{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);margin-left:8px;vertical-align:middle}
+.status.live{border-color:var(--accent);color:var(--accent-ink)}
+
+/* caching feature */
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);overflow:hidden}
+.feature-copy{padding:28px;display:grid;gap:16px;align-content:start;border-right:1px solid var(--line)}
+.feature-copy h3{font-size:26px;font-weight:700}
+.feature-copy ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-2);font-size:15px}
+.feature-copy ol b{color:var(--ink)}
+.cost-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.cost-table th,.cost-table td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+.cost-table th:first-child,.cost-table td:first-child{text-align:left;color:var(--ink-2)}
+.cost-table thead th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.cost-table .good{color:var(--accent-ink);font-weight:600}
+.cost-table .bad{color:var(--s-base);font-weight:600}
+.feature-viz{padding:24px 26px;display:grid;gap:14px;align-content:start;min-width:0}
+.viz-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.viz-title b{font-size:15px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.chart-box{position:relative}
+.chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.12);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip b{display:block;margin-bottom:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.control{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.control label{display:flex;justify-content:space-between;gap:8px}
+.control output{font-family:var(--f-mono);color:var(--ink)}
+.control input[type=range]{width:100%;accent-color:var(--accent)}
+.control input[type=number]{font:inherit;font-family:var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.readout div{padding:12px;border-radius:10px;background:var(--accent-soft);display:grid;gap:2px}
+.readout b{font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
+.readout span{font-size:12px;color:var(--ink-2)}
+.note{font-size:12.5px;color:var(--ink-3)}
+
+/* builds */
+.builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.build{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.build h3{font-size:19px;font-weight:700}
+.build p{font-size:14.5px;color:var(--ink-2)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-family:var(--f-mono);font-size:11.5px;padding:3px 8px;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.build a{font-size:13.5px;font-weight:600;text-decoration:none}
+
+/* how I build + career */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.method{counter-reset:m;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.method li{display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:15px;color:var(--ink-2)}
+.method li::before{counter-increment:m;content:counter(m,decimal-leading-zero);font-family:var(--f-mono);font-size:12px;color:var(--accent);padding-top:3px}
+.method b{color:var(--ink)}
+.timeline{display:grid;gap:0;margin:0;padding:0;list-style:none;border-left:2px solid var(--line)}
+.timeline li{padding:0 0 18px 20px;position:relative;display:grid;gap:2px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.timeline .when{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.timeline b{font-size:15.5px}
+.timeline p{font-size:14px;color:var(--ink-2)}
+
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kit-col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.kit-col h3{font-size:17px;font-weight:700}
+.learn{display:grid;gap:10px}
+.learn div{display:grid;gap:2px;font-size:14.5px}
+.learn span{font-size:13px;color:var(--ink-3)}
+
+/* contact */
+.contact{margin-block:64px 48px;background:var(--band);color:var(--band-ink);border-radius:16px;padding:36px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.contact p{color:var(--band-ink-2);margin-top:10px}
+.contact-lines{display:grid;gap:10px;font-size:15px}
+.line-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--band-line);padding-bottom:10px}
+.line-row span{font-family:var(--f-mono);font-size:13.5px;user-select:all;overflow-wrap:anywhere}
+.line-row a{color:var(--band-accent);font-family:var(--f-mono);font-size:13.5px}
+.copy{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:var(--band-accent);border:1px solid var(--band-line);border-radius:6px;padding:4px 10px}
+footer{padding-block:0 40px;font-size:13px;color:var(--ink-3)}
+
+@media (max-width:860px){
+  .rolemap{grid-template-columns:1fr}
+  .role-list{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;overflow-x:auto;scrollbar-width:thin}
+  .role-btn{white-space:nowrap}
+  .feature{grid-template-columns:1fr}
+  .feature-copy{border-right:0;border-bottom:1px solid var(--line)}
+  .builds,.kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .builds,.kit,.quals,.controls{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .case summary{grid-template-columns:1fr}
+  .metric{text-align:left}
+  .role-panel,.feature-copy,.feature-viz{padding:20px}
+  .contact{padding:24px}
+  .readout b{font-size:18px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .case[open] .steps{animation:open .25s ease-out}
+  @keyframes open{from{opacity:.4;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-main">
+    <div class="hero-copy">
+    <div class="hero-top">
+      <span class="hero-name">YOUSUF MUKHTAR · APPLIED AI STRATEGY · AI PRODUCT · DEPLOYMENT</span>
+    </div>
+    <h1>I find where <em>AI pays off</em> and get it built.</h1>
+    <p class="hero-sub">Applied AI and product at <strong>INFINITI (Nissan Group)</strong>, ex-<strong>TikTok</strong>. I audit the workflow, design the AI solution, build the first version myself, and ship it with engineering.</p>
+    <div class="cta">
+      <a class="btn primary" href="#role">Find your role fit</a>
+      <a class="btn" href="https://www.yousufandco.com" target="_blank" rel="noopener">Talk to my AI clone</a>
+      <a class="btn" href="https://www.linkedin.com/in/yousuf-mukhtar/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    </div>
+    <div class="flow" aria-label="How I take AI from idea to production">
+      <span class="flow-cap">How I take AI from idea to production</span>
+      <div class="flow-track" aria-hidden="true"><span class="pulse"></span></div>
+      <div class="fstep" style="--i:0"><span class="fnode"></span><div><b>Audit the workflow</b><small>Find where the time and money go</small></div><span class="ftag">2× prompt spend found</span></div>
+      <div class="fstep" style="--i:1"><span class="fnode"></span><div><b>Design the solution</b><small>Adapt, buy or build, and price it</small></div><span class="ftag">$100K → $50K</span></div>
+      <div class="fstep" style="--i:2"><span class="fnode"></span><div><b>Build the first version</b><small>Myself, on real data, security in the loop</small></div><span class="ftag">Live on Salesforce</span></div>
+      <div class="fstep" style="--i:3"><span class="fnode"></span><div><b>Ship and measure</b><small>Adoption, cost and quality</small></div><span class="ftag">5 → 25 users</span></div>
+    </div>
+    </div>
+    <div class="proof">
+      <div><b>$100K → $50K</b><span>yearly AI chatbot deal reframed into a one-off company brain</span></div>
+      <div><b>−50%</b><span>cost per follow-up message on my AI clone, via prompt caching</span></div>
+      <div><b>27%</b><span>app activation in week one, with zero launch budget</span></div>
+      <div><b>6B+</b><span>views for TikTok's PSL Season 8 campaign</span></div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#role">Role fit</a><a href="#cases">Case studies</a><a href="#caching">Cost diagnosis</a><a href="#builds">Builds</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="marquee" aria-label="Tools I build with">
+    <div class="wrap mq-head"><span>I build using</span><span>Hover to pause</span></div>
+    <div class="mq-row"><div class="mq-track"><div style="display:contents"><span class="tool"><span class="mono" style="--c:#C96442">CC</span>Claude Code</span><span class="tool"><span class="mono" style="--c:#1F6FC5">VS</span>VS Code</span><span class="tool"><span class="mono" style="--c:#3ECF8E;--t:#08321F">SB</span>Supabase</span><span class="tool"><span class="mono" style="--c:#29B5E8;--t:#05293A">SN</span>Snowflake</span><span class="tool"><span class="mono" style="--c:#0B8BD1">SF</span>Salesforce</span><span class="tool"><span class="mono" style="--c:#3B4148">GH</span>GitHub</span><span class="tool"><span class="mono" style="--c:#111111">VC</span>Vercel</span><span class="tool"><span class="mono" style="--c:#F26207">RP</span>Replit</span><span class="tool"><span class="mono" style="--c:#2268D9">JI</span>Jira</span><span class="tool"><span class="mono" style="--c:#FF9900;--t:#2A1A00">AWS</span>AWS Bedrock</span><span class="tool"><span class="mono" style="--c:#56636B">SQL</span>SQL</span><span class="tool"><span class="mono" style="--c:#C96442">CC</span>Claude Code</span><span class="tool"><span class="mono" style="--c:#1F6FC5">VS</span>VS Code</span><span class="tool"><span class="mono" style="--c:#3ECF8E;--t:#08321F">SB</span>Supabase</span><span class="tool"><span class="mono" style="--c:#29B5E8;--t:#05293A">SN</span>Snowflake</span><span class="tool"><span class="mono" style="--c:#0B8BD1">SF</span>Salesforce</span><span class="tool"><span class="mono" style="--c:#3B4148">GH</span>GitHub</span><span class="tool"><span class="mono" style="--c:#111111">VC</span>Vercel</span><span class="tool"><span class="mono" style="--c:#F26207">RP</span>Replit</span><span class="tool"><span class="mono" style="--c:#2268D9">JI</span>Jira</span><span class="tool"><span class="mono" style="--c:#FF9900;--t:#2A1A00">AWS</span>AWS Bedrock</span><span class="tool"><span class="mono" style="--c:#56636B">SQL</span>SQL</span></div><div style="display:contents" aria-hidden="true"><span class="tool"><span class="mono" style="--c:#C96442">CC</span>Claude Code</span><span class="tool"><span class="mono" style="--c:#1F6FC5">VS</span>VS Code</span><span class="tool"><span class="mono" style="--c:#3ECF8E;--t:#08321F">SB</span>Supabase</span><span class="tool"><span class="mono" style="--c:#29B5E8;--t:#05293A">SN</span>Snowflake</span><span class="tool"><span class="mono" style="--c:#0B8BD1">SF</span>Salesforce</span><span class="tool"><span class="mono" style="--c:#3B4148">GH</span>GitHub</span><span class="tool"><span class="mono" style="--c:#111111">VC</span>Vercel</span><span class="tool"><span class="mono" style="--c:#F26207">RP</span>Replit</span><span class="tool"><span class="mono" style="--c:#2268D9">JI</span>Jira</span><span class="tool"><span class="mono" style="--c:#FF9900;--t:#2A1A00">AWS</span>AWS Bedrock</span><span class="tool"><span class="mono" style="--c:#56636B">SQL</span>SQL</span><span class="tool"><span class="mono" style="--c:#C96442">CC</span>Claude Code</span><span class="tool"><span class="mono" style="--c:#1F6FC5">VS</span>VS Code</span><span class="tool"><span class="mono" style="--c:#3ECF8E;--t:#08321F">SB</span>Supabase</span><span class="tool"><span class="mono" style="--c:#29B5E8;--t:#05293A">SN</span>Snowflake</span><span class="tool"><span class="mono" style="--c:#0B8BD1">SF</span>Salesforce</span><span class="tool"><span class="mono" style="--c:#3B4148">GH</span>GitHub</span><span class="tool"><span class="mono" style="--c:#111111">VC</span>Vercel</span><span class="tool"><span class="mono" style="--c:#F26207">RP</span>Replit</span><span class="tool"><span class="mono" style="--c:#2268D9">JI</span>Jira</span><span class="tool"><span class="mono" style="--c:#FF9900;--t:#2A1A00">AWS</span>AWS Bedrock</span><span class="tool"><span class="mono" style="--c:#56636B">SQL</span>SQL</span></div></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="role">
+  <div class="sec-head">
+    <span class="eyebrow">Role fit</span>
+    <h2>Pick the role you're hiring for</h2>
+    <p>Each role needs something different. Pick one to see the proof that matters for it.</p>
+  </div>
+  <div class="rolemap">
+    <div class="role-list" role="tablist" aria-label="Roles" id="roleList"></div>
+    <div class="role-panel" role="tabpanel" id="rolePanel" aria-live="polite"></div>
+  </div>
+  </section>
+
+<section id="cases">
+  <div class="sec-head">
+    <span class="eyebrow">Case studies</span>
+    <h2>Three builds worth opening</h2>
+  </div>
+  <div class="cases" id="caseList"></div>
+</section>
+
+<section id="caching">
+  <div class="sec-head">
+    <span class="eyebrow">Featured · cost diagnosis</span>
+    <h2>Halving the cost of every follow-up message</h2>
+    <p>Find where the money goes in an AI workflow, fix it, measure it.</p>
+  </div>
+  <div class="feature">
+    <div class="feature-copy">
+      <h3>My AI clone paid for its instructions on every message</h3>
+      <ol>
+        <li><b>Diagnosis.</b> The system prompt was re-sent every message, and twice by the database logging call.</li>
+        <li><b>Fix.</b> Removed the duplicate and cached the system prompt.</li>
+        <li><b>Trade-off.</b> Message 1 costs more (cache write); every message after costs half.</li>
+      </ol>
+      <table class="cost-table" aria-label="Measured cost of a three-message conversation">
+        <thead><tr><th>Measured, 3 messages</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Message 1</td><td>$0.0084</td><td>$0.0107</td><td class="bad">+27%</td></tr>
+          <tr><td>Messages 2–3, each</td><td>$0.0096</td><td>$0.0048</td><td class="good">−50%</td></tr>
+          <tr><td>Input-side cost</td><td>$0.0244</td><td>$0.0130</td><td class="good">−47%</td></tr>
+          <tr><td>Whole conversation</td><td>$0.0277</td><td>$0.0202</td><td class="good">−27%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="feature-viz">
+      <div class="viz-title">
+        <b>Cumulative cost of one conversation</b>
+        <div class="legend"><span><i style="border-color:var(--s-base);border-top-style:dashed"></i>Before caching</span><span><i style="border-color:var(--s-cache)"></i>With caching</span></div>
+      </div>
+      <div class="chart-box" id="chartBox">
+        <svg id="chart" viewBox="0 0 560 280" role="img" aria-label="Cumulative cost per conversation, before and with caching, by number of messages"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="turns">Messages per conversation <output id="turnsOut">10</output></label>
+          <input type="range" id="turns" min="1" max="20" value="10">
+        </div>
+        <div class="control">
+          <label for="convs">Conversations per month</label>
+          <input type="number" id="convs" min="0" step="1000" value="10000">
+        </div>
+      </div>
+      <div class="readout">
+        <div><b id="rSave">−43%</b><span>cost per conversation</span></div>
+        <div><b id="rPer">$0.041</b><span>saved per conversation</span></div>
+        <div><b id="rMonth">$409</b><span>saved per month</span></div>
+      </div>
+      <p class="note">Messages 1–3 measured; longer conversations projected at the same per-message cost.</p>
+    </div>
+  </div>
+</section>
+
+<section id="builds">
+  <div class="sec-head">
+    <span class="eyebrow">Built by me</span>
+    <h2>Shipped by me</h2>
+    <p>Learning now: AWS generative AI on Bedrock, and the Claude certification.</p>
+  </div>
+  <div class="builds" id="buildList"></div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="contact">
+    <div>
+      <h2>Have an AI problem worth solving? Let's talk.</h2>
+      <p>Start with my AI clone, or reach me directly.</p>
+    </div>
+    <div class="contact-lines">
+      <div class="line-row"><span id="email">yousuf.workspace@gmail.com</span><button class="copy" type="button" data-copy="email">Copy</button></div>
+      <div class="line-row"><a href="https://www.yousufandco.com" target="_blank" rel="noopener">yousufandco.com</a><a href="https://www.linkedin.com/in/yousuf-mukhtar/" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">© 2026 Yousuf Mukhtar · Figures are from my CV; items marked "projected" or "in build" aren't live yet.</footer>
+
+<script>
+const CASES=[
+ {id:"brain",tag:"AI strategy · INFINITI MENA · 2026",title:"From a $100K chatbot to a regional company brain",status:"Projected",metric:"$100K → $50K",metricSub:"yearly fee → one-off",
+  hook:"A per-website chatbot pitch, turned into one platform every market can build on.",
+  problem:"A vendor offered a GenAI chatbot on AWS Bedrock, priced per website. Four sites meant $100K a year plus maintenance, and four separate bots that couldn't share knowledge.",
+  diagnosis:"The valuable asset was the regional knowledge layer, not the chatbot. Per-site pricing would lock that knowledge into vendor silos and charge again for every new market.",
+  build:"Worked with the vendor's engineers to move the solution inside our own AWS account, connected to Snowflake, with RAG as a regional company brain. Market bots and agents run on top, built in-house by my data scientist and engineer.",
+  result:"Projected $50K one-off plus maintenance instead of $100K a year. The same brain can power BI dashboards, media optimisation, dynamic ads and personalised CRM."},
+ {id:"sfdash",tag:"Product build · INFINITI MENA · 2025",title:"Real-time lead dashboard on live Salesforce data",status:"Live",metric:"5 → 25",metricSub:"users, scaling",
+  hook:"Built and shipped myself. Live lead delays, no weekly report pulls.",
+  problem:"Managers spent hours each week digging through Salesforce for lead response times and documentation gaps. A standard API integration would have meant months of security assessment.",
+  diagnosis:"The data never needed to leave Salesforce. If the tool used each person's own Salesforce sign-in and permissions, most of the security risk disappeared.",
+  build:"A Chrome extension that signs in through Salesforce, reads only the objects and fields on the dashboard, and keeps data in the browser session only. Marketing can upload their Excel files to merge with Salesforce data. Security whitelisted it.",
+  result:"Used by 5 managers and scaling to 25. Replaces hours of weekly reporting for sales and marketing, and became the basis for a Snowflake version I'm now prototyping."},
+ {id:"arch",tag:"AI architecture · INFINITI MENA · 2024–now",title:"Warehouse-native AI marketing architecture",status:"In build",metric:"3 layers",metricSub:"warehouse, CDP, GenAI",
+  hook:"One governed data layer under every AI use case.",
+  problem:"Marketing data sat across the warehouse, the CDP and agency reports, and GenAI ideas kept arriving without a data foundation to run on.",
+  diagnosis:"Building AI directly on the warehouse means every use case shares the same clean, governed data, and the CDP becomes an activation layer rather than another silo.",
+  build:"Designed the architecture (warehouse, externally run CDP, GenAI layer) and its use cases. A data scientist and an engineer are building it with regular design reviews; the CDP vendor integrated their side.",
+  result:"First data sources ingested. It's the foundation for the company brain and the Snowflake BI app."},
+];
+const ROLES=[
+ {id:"ai-product-manager",r:"AI Product Manager",
+  how:"Own an AI product from discovery to adoption: the right use case, a clear spec, quality you can measure, and users who keep coming back.",
+  bring:"I've taken products from zero to launch in enterprise and consumer settings, and I build evaluation and cost tracking in from the start.",
+  proof:[[null,"INFINITI Beyond app: 27% activation in week one, with zero launch budget"],["sfdash","Salesforce dashboard adopted by 5 managers, scaling to 25"],["evalkit","EvalKit: LLM-as-judge scoring so quality is measured, not guessed"],["caching","Cost per follow-up message cut 50%, measured before and after"]]},
+ {id:"forward-deployed-pm",r:"Forward Deployed PM",
+  how:"Sit with the customer, turn a messy operational problem into working software fast, and get it through their security and data constraints.",
+  bring:"I build the first version myself on the customer's real data, and design around their security model instead of fighting it.",
+  proof:[["sfdash","Read-only, session-only Salesforce tool, cleared by InfoSec"],["brain","Moved a vendor's AI solution inside our own AWS, next to our data"],["arch","Lead a data scientist, an engineer and an external vendor through the build"]]},
+ {id:"applied-ai-strategist",r:"Applied AI Strategist",
+  how:"Audit how a business works, decide where AI pays off and whether to adapt, buy or build, then make the commercial case.",
+  bring:"I start from the workflow and the money, then design the solution and price it.",
+  proof:[["brain","$100K a year reframed into a $50K one-off platform"],[null,"Executive approval for a 40% cut in marketing analytics spend"],["caching","Diagnosed where an AI workflow's money went, and halved it"]]},
+ {id:"ai-transformation-lead",r:"AI Transformation Lead",
+  how:"Move an organisation from AI ideas to AI in production, with executive backing and a data foundation that lasts.",
+  bring:"I've been the AI voice inside a legacy enterprise, from the data layer up to the group AI council.",
+  proof:[[null,"AI Champion: INFINITI's only representative on Nissan Group's regional AI council"],["arch","Warehouse-native data foundation under every AI use case"],[null,"Rebuilt leadership reporting after finding why the old dashboards went unused"]]}
+];
+const BUILDS=[
+ {t:"Ask Me — AI clone",s:"Live",d:"RAG chatbot grounded in my experience, with guardrails and prompt caching.",stack:["Claude API","Supabase","RAG","Prompt caching"],link:["Try it","https://www.yousufandco.com"]},
+ {t:"EvalKit",s:"Live",d:"LLM-as-judge scoring support-bot conversations on 10 criteria; caps the score when a bot invents policy.",stack:["FastAPI","Pydantic","Gemini","SQLite"],link:["See it","https://www.yousufandco.com/work"]},
+ {t:"Roast-In",s:"Live",d:"Roasts your LinkedIn profile; recognises returning visitors by session to tailor each roast.",stack:["Claude API","React","Supabase","Vercel"],link:["Get roasted","https://www.yousufandco.com/work"]},
+];
+const byId=Object.fromEntries(CASES.map(c=>[c.id,c]));
+byId.evalkit={id:"builds",title:"EvalKit",tag:"Personal build"};
+byId.caching={id:"caching",title:"Prompt caching on my AI clone",tag:"Cost diagnosis"};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+// cases
+document.getElementById("caseList").innerHTML=CASES.map(c=>`
+<details class="case" id="case-${c.id}">
+  <summary>
+    <div><span class="tag">${esc(c.tag)}</span><span class="status ${c.status==="Live"?"live":""}">${esc(c.status)}</span>
+      <h3>${esc(c.title)}</h3><p class="hook">${esc(c.hook)}</p></div>
+    <div class="metric"><b>${esc(c.metric)}</b><span>${esc(c.metricSub)}</span></div>
+    <span class="toggle"><span class="o">Open case study ↓</span><span class="c">Close ↑</span></span>
+  </summary>
+  <div class="steps">
+    <div class="step"><span class="k">Problem</span><p>${esc(c.problem)}</p></div>
+    <div class="step"><span class="k">Diagnosis</span><p>${esc(c.diagnosis)}</p></div>
+    <div class="step"><span class="k">Build</span><p>${esc(c.build)}</p></div>
+    <div class="step result"><span class="k">Result</span><p>${esc(c.result)}</p></div>
+  </div>
+</details>`).join("");
+
+// builds
+document.getElementById("buildList").innerHTML=BUILDS.map(b=>`
+<article class="build"><div><span class="status ${b.s==="Live"?"live":""}" style="margin-left:0">${esc(b.s)}</span></div>
+<h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="stack">${b.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+<a href="${b.link[1]}" target="_blank" rel="noopener">${esc(b.link[0])} →</a></article>`).join("");
+
+// role map
+const list=document.getElementById("roleList"),panel=document.getElementById("rolePanel");
+list.innerHTML=ROLES.map((r,i)=>`<button class="role-btn" role="tab" id="rt${i}" aria-controls="rolePanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${esc(r.r)}</span></button>`).join("");
+function showRole(i){
+  const r=ROLES[i];
+  list.querySelectorAll(".role-btn").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+  panel.setAttribute("aria-labelledby","rt"+i);
+  const link=id=>{const c=byId[id];return c.id==="caching"?"#caching":c.id==="builds"?"#builds":"#case-"+c.id};
+  panel.innerHTML=`<h3>${esc(r.r)}</h3>
+  <div class="fit">
+    <div class="fit-row"><span class="k">What the role needs</span><p>${esc(r.how)}</p></div>
+    <div class="fit-row bring"><span class="k">What I bring</span><p>${esc(r.bring)}</p></div>
+    <div class="fit-row"><span class="k">Proof</span><ul class="proof-list">${r.proof.map(([id,t])=>id?`<li><a href="${link(id)}" data-open="${id}">${esc(t)} →</a></li>`:`<li>${esc(t)}</li>`).join("")}</ul></div>
+  </div>`;
+}
+
+const setHash=i=>{try{history.replaceState(null,"","#"+ROLES[i].id)}catch(e){}};
+list.addEventListener("click",e=>{const b=e.target.closest(".role-btn");if(b){showRole(+b.dataset.i);setHash(+b.dataset.i)}});
+list.addEventListener("keydown",e=>{const btns=[...list.querySelectorAll(".role-btn")];const cur=btns.findIndex(b=>b.getAttribute("aria-selected")==="true");
+  let n=null;if(["ArrowDown","ArrowRight"].includes(e.key))n=(cur+1)%btns.length;if(["ArrowUp","ArrowLeft"].includes(e.key))n=(cur-1+btns.length)%btns.length;
+  if(n!==null){e.preventDefault();showRole(n);setHash(n);btns[n].focus()}});
+panel.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(!a)return;const d=document.getElementById("case-"+a.dataset.open);if(d){d.open=true}});
+const fromHash=()=>{const k=ROLES.findIndex(x=>"#"+x.id===location.hash);return k};
+{const k=fromHash();showRole(k<0?0:k);if(k>=0)document.getElementById("role").scrollIntoView()}
+addEventListener("hashchange",()=>{const k=fromHash();if(k>=0)showRole(k)});
+
+// caching chart
+const COST={base:{first:0.0084,next:0.0096},cache:{first:0.0107,next:0.0048}};
+const cum=(s,n)=>n<1?0:s.first+s.next*(n-1);
+const svg=document.getElementById("chart"),tip=document.getElementById("tip"),box=document.getElementById("chartBox");
+const W=560,H=280,m={l:52,r:20,t:14,b:36},MAXN=20;
+const fmt$=v=>"$"+v.toFixed(v<1?3:2);
+let N=10;
+function draw(){
+  const maxY=cum(COST.base,MAXN),yMax=Math.ceil(maxY*20)/20;
+  const x=n=>m.l+(n-1)/(MAXN-1)*(W-m.l-m.r), y=v=>H-m.b-(v/yMax)*(H-m.t-m.b);
+  let g="";
+  for(let v=0;v<=yMax+1e-9;v+=0.05){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink-3)" font-family="var(--f-mono)">$${v.toFixed(2)}</text>`}
+  [1,5,10,15,20].forEach(n=>{g+=`<text x="${x(n)}" y="${H-m.b+18}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="var(--f-mono)">${n}</text>`});
+  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="var(--ink-3)">Messages in the conversation</text>`;
+  // measured zone
+  g+=`<rect x="${x(1)}" y="${m.t}" width="${x(3)-x(1)}" height="${H-m.t-m.b}" fill="var(--accent-soft)" opacity=".7"/><text x="${x(1)+4}" y="${m.t+12}" font-size="10.5" fill="var(--ink-2)" font-family="var(--f-mono)">MEASURED</text><text x="${x(3)+6}" y="${m.t+12}" font-size="10.5" fill="var(--ink-3)" font-family="var(--f-mono)">PROJECTED →</text>`;
+  const path=s=>Array.from({length:MAXN},(_,i)=>`${i?"L":"M"}${x(i+1).toFixed(1)},${y(cum(s,i+1)).toFixed(1)}`).join("");
+  g+=`<path d="${path(COST.base)}" fill="none" stroke="var(--s-base)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  g+=`<path d="${path(COST.cache)}" fill="none" stroke="var(--s-cache)" stroke-width="2"/>`;
+  // selection marker
+  const xb=x(N);
+  g+=`<line x1="${xb}" x2="${xb}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 3"/>`;
+  [["base",COST.base],["cache",COST.cache]].forEach(([k,s])=>{g+=`<circle cx="${xb}" cy="${y(cum(s,N))}" r="5" fill="var(--s-${k})" stroke="var(--surface)" stroke-width="2"/>`});
+  // direct labels at end
+  g+=`<text x="${x(MAXN)-4}" y="${y(cum(COST.base,MAXN))-8}" text-anchor="end" font-size="11.5" fill="var(--ink-2)">Before</text>`;
+  g+=`<text x="${x(MAXN)-4}" y="${y(cum(COST.cache,MAXN))+16}" text-anchor="end" font-size="11.5" fill="var(--ink-2)">With caching</text>`;
+  g+=`<rect id="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  const hit=svg.querySelector("#hit");
+  const move=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*W/r.width;
+    const n=Math.max(1,Math.min(MAXN,Math.round((px-m.l)/(W-m.l-m.r)*(MAXN-1)+1)));
+    const b=cum(COST.base,n),c=cum(COST.cache,n);
+    tip.innerHTML=`<b>${n} message${n>1?"s":""}${n<=3?" · measured":""}</b>Before: ${fmt$(b)}<br>With caching: ${fmt$(c)}<br>Change: ${((c-b)/b*100).toFixed(0)}%`;
+    tip.hidden=false;const bx=box.getBoundingClientRect();let lx=ev.clientX-bx.left+12;if(lx>bx.width-160)lx=ev.clientX-bx.left-160;tip.style.left=lx+"px";tip.style.top=(ev.clientY-bx.top-10)+"px"};
+  hit.addEventListener("pointermove",move);hit.addEventListener("pointerleave",()=>tip.hidden=true);
+}
+function update(){
+  N=+document.getElementById("turns").value;document.getElementById("turnsOut").textContent=N;
+  const convs=Math.max(0,+document.getElementById("convs").value||0);
+  const b=cum(COST.base,N),c=cum(COST.cache,N),d=b-c;
+  document.getElementById("rSave").textContent=(d>=0?"−":"+")+Math.abs(d/b*100).toFixed(0)+"%";
+  document.getElementById("rPer").textContent=(d>=0?"":"−")+"$"+Math.abs(d).toFixed(4);
+  document.getElementById("rMonth").textContent=(d>=0?"":"−")+"$"+Math.round(Math.abs(d)*convs).toLocaleString("en-US");
+  draw();
+}
+document.getElementById("turns").addEventListener("input",update);
+document.getElementById("convs").addEventListener("input",update);
+update();
+
+// copy buttons
+document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",()=>{
+  const el=document.getElementById(btn.dataset.copy),txt=el.textContent;
+  const done=()=>{btn.textContent="Copied";setTimeout(()=>btn.textContent="Copy",1500)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent="Selected"};
+  try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}
+}));
+</script>
+</body>
+</html>

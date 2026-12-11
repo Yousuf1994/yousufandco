@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/portfoliopager", "destination": "/portfoliopager.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
